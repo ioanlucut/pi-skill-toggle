@@ -1,6 +1,11 @@
 # pi-skill-toggle
 
-Choose which skills the [Pi](https://github.com/earendil-works/pi) model sees automatically, per repository or globally. A skill that is off leaves the catalog but stays available as `/skill:<name>`.
+[![test](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml/badge.svg)](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Every installed skill costs tokens on every turn: [Pi](https://github.com/earendil-works/pi) puts each skill's name and description in the system prompt, so the model can pick it. With 50 skills that is a few thousand tokens per request, and the model picks wrong ones more often. Most skills only matter in some repositories.
+
+`/skill-toggle` chooses which skills the model sees automatically, per repository or globally. A skill that is off leaves the catalog, so it costs nothing, but stays available as `/skill:<name>`. The picker shows each skill's token cost, so you can see what you save.
 
 ```sh
 pi install git:github.com/ioanlucut/pi-skill-toggle
@@ -9,6 +14,15 @@ pi install git:github.com/ioanlucut/pi-skill-toggle
 ![The /skill-toggle picker](https://raw.githubusercontent.com/ioanlucut/pi-skill-toggle/main/docs/picker.png)
 
 A fresh install changes nothing until you turn a skill off.
+
+## How it works
+
+```text
+session start / each prompt
+  └─ repository identity: origin URL (HTTPS = SSH), so clones and worktrees share settings
+      └─ mode per skill: repository override > last matching rule > global onDemandSkills > on
+          └─ off skills are removed from the system-prompt catalog; /skill:<name> still loads them
+```
 
 ## Commands
 
