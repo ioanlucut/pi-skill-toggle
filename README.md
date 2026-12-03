@@ -1,19 +1,24 @@
 # pi-skill-toggle
 
-[![test](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml/badge.svg)](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Too many skills? `/skill-toggle` chooses which skills the [Pi](https://github.com/earendil-works/pi) model sees, per repository or globally; the rest stay available as `/skill:<name>`.
 
-Every installed skill costs tokens on every turn: [Pi](https://github.com/earendil-works/pi) puts each skill's name and description in the system prompt, so the model can pick it. With 50 skills that is a few thousand tokens per request, and the model picks wrong ones more often. Most skills only matter in some repositories.
+```text
+50 installed skills ──▶ rules per repository ──▶ 12 in the system prompt   (example: ~3,000 tokens saved per turn)
+                                              └─▶ 38 on demand: /skill:<name>
+```
 
-`/skill-toggle` chooses which skills the model sees automatically, per repository or globally. A skill that is off leaves the catalog, so it costs nothing, but stays available as `/skill:<name>`. The picker shows each skill's token cost, so you can see what you save.
+![The /skill-toggle picker](https://raw.githubusercontent.com/ioanlucut/pi-skill-toggle/main/docs/picker.png)
 
 ```sh
 pi install git:github.com/ioanlucut/pi-skill-toggle
 ```
 
-![The /skill-toggle picker](https://raw.githubusercontent.com/ioanlucut/pi-skill-toggle/main/docs/picker.png)
-
 A fresh install changes nothing until you turn a skill off.
+
+[![test](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml/badge.svg)](https://github.com/ioanlucut/pi-skill-toggle/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Every installed skill costs tokens on every turn: Pi puts each skill's name and description in the system prompt, so the model can pick it. With 50 skills that is a few thousand tokens per request, and the model picks wrong ones more often. Most skills only matter in some repositories. The picker shows each skill's token cost, so you can see what you save.
 
 ## How it works
 

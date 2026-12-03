@@ -51,7 +51,7 @@ const skills = [
   },
 ];
 
-const projectRoot = '/projects/my-app';
+const projectRoot = '/projects/shop-checkout';
 
 function emptyConfig(): SkillToggleConfig {
   return { onDemandSkills: [], projects: {} };
